@@ -10,9 +10,14 @@ const nextConfig: NextConfig = {
     }
     return [
       {
-        source: "/meteor/:path*",
+        source: "/meteor",
         has: [{ type: "host" as const, value: "www\\.aspyreconsulting\\.com\\.au" }],
-        destination: origin + "/meteor/:path*",
+        destination: origin + "/meteor",
+      },
+      {
+        source: "/meteor/:path+",
+        has: [{ type: "host" as const, value: "www\\.aspyreconsulting\\.com\\.au" }],
+        destination: origin + "/meteor/:path+",
       },
     ];
   },
